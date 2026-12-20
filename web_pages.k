@@ -1,6 +1,6 @@
 namespace web_pages;
 import std;
-import .internal.core;
+import .internal.web_pages_core;
 
 struct PageSlice {
     ok:          bool = false,
@@ -31,7 +31,7 @@ fn page_after(total: i64, offset: i64, limit: i64, max_limit: i64) -> PageSlice 
         return PageSlice { ok: false, rc: 3, .. };
     }
     let rem = total - offset;
-    let take = core::min_i64(rem, limit);
+    let take = web_pages_core::min_i64(rem, limit);
     let has_next = offset + take < total;
     return PageSlice {
         ok:          true,
