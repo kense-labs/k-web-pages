@@ -21,5 +21,12 @@ fn main() {
     // 03: exact end cursor (offset == total) returns empty terminal page
     let p_end = web_pages::page_after(25, 25, 10, 50);
     assert(p_end.ok && p_end.count == 0 && !p_end.has_next);
+    // diagnostic coverage
+    assert(web_pages::pages_diagnostic(0) == "ok");
+    assert(web_pages::pages_diagnostic(1) == "invalid_page_limit");
+    assert(web_pages::pages_diagnostic(2) == "negative_total_or_cursor");
+    assert(web_pages::pages_diagnostic(3) == "cursor_past_end");
+    assert(web_pages::pages_diagnostic(99) == "unknown_pages_error");
+    assert(web_pages::pages_diagnostic(-1) == "unknown_pages_error");
     print("E2E OK");
 }
