@@ -1,6 +1,6 @@
 # k-web-pages
 
-K0455 · 分页响应 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0455 · 分页响应 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 游标分页计算器：校验总条数、起始偏移与每页限额，计算精确当前页项数、下一页游标及末页标志。
 
@@ -11,7 +11,7 @@ K0455 · 分页响应 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import web_pages;`：
 
 ```sh
-k add kense-labs/k-web-pages --version "^0.1.0"
+k add kense-labs/k-web-pages --version "^0.1.1"
 k lock
 k audit
 ```
