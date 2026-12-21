@@ -12,7 +12,7 @@ struct PageSlice {
     next_cursor: i64  = -1,
 }
 
-fn pages_diagnostic(rc: i64) -> const u8[:] {
+inline fn pages_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_page_limit"; }
     if rc == 2 { return "negative_total_or_cursor"; }
@@ -20,7 +20,7 @@ fn pages_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_pages_error";
 }
 
-fn page_after(total: i64, offset: i64, limit: i64, max_limit: i64) -> PageSlice {
+inline fn page_after(total: i64, offset: i64, limit: i64, max_limit: i64) -> PageSlice {
     if max_limit < 1 || limit < 1 || limit > max_limit {
         return PageSlice { ok: false, rc: 1, .. };
     }
